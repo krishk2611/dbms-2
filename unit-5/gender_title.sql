@@ -1,0 +1,17 @@
+CREATE OR REPLACE TRIGGER gender_title
+BEFORE INSERT OR UPDATE OF ENAME, GENDER ON EMP
+FOR EACH ROW
+BEGIN
+    IF :NEW.ENAME NOT LIKE 'Mr.%'
+       AND :NEW.ENAME NOT LIKE 'Ms.%' THEN
+
+        IF UPPER(:NEW.GENDER) = 'MALE' THEN
+            :NEW.ENAME := 'Mr. ' || :NEW.ENAME;
+
+        ELSIF UPPER(:NEW.GENDER) = 'FEMALE' THEN
+            :NEW.ENAME := 'Ms. ' || :NEW.ENAME;
+        END IF;
+
+    END IF;
+END;
+/

@@ -1,0 +1,1 @@
+create table newEMP as select * from EMP where 1=0;
